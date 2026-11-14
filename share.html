@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14171c">
+  <title>Share a Tip | WrenchWise</title>
+  <meta name="description" content="Tell other owners how a maintenance job went.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Wrench<b>Wise</b></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Search</a>
+      <a href="guides.html">Maintenance</a>
+      <a href="guides.html#parts">Engine parts</a>
+      <a href="share.html" aria-current="page">Share a tip</a>
+      <a href="references.html">Links &amp; references</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Owner page <span aria-hidden="true">/</span> Your tip</p>
+      <h1>Share your take</h1>
+      <p>Did a job go smoothly, or were there surprises? Tell other owners about a <i>WrenchWise</i> maintenance guide you tried.</p>
+    </div>
+  </section>
+
+  <div class="wrap form-page">
+    <form class="listener-form" id="tip-form" autocomplete="on">
+      <fieldset class="form-section">
+        <legend>Your name</legend>
+        <div class="name-fields">
+          <div class="form-field">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" maxlength="40" required>
+          </div>
+          <div class="form-field">
+            <label for="last-initial">Last initial</label>
+            <input id="last-initial" name="lastInitial" type="text" autocomplete="family-name" maxlength="1" pattern="[A-Za-z]" title="Enter one letter." required>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-field form-section">
+        <label for="vehicle">Which vehicle?</label>
+        <input id="vehicle" name="vehicle" type="text" list="vehicle-options" autocomplete="off" placeholder="Choose a model or type your own" required>
+        <datalist id="vehicle-options"></datalist>
+      </div>
+
+      <div class="form-field form-section">
+        <label for="task">Which job did you do?</label>
+        <select id="task" name="task" required>
+          <option value="">Choose a guide</option>
+        </select>
+      </div>
+
+      <div class="form-field form-section">
+        <label for="tools">Which tools did you use?</label>
+        <select id="tools" name="tools" multiple size="6" aria-describedby="tools-hint"></select>
+        <p class="field-hint" id="tools-hint">Hold Ctrl (or ⌘ on Mac) to pick more than one.</p>
+      </div>
+
+      <div class="form-section">
+        <div class="rating-control">
+          <label for="rating">How did it go?</label>
+          <select id="rating" name="rating" class="rating-select"></select>
+          <output class="rating-feedback" aria-live="polite">Choose a score from 1 to 10.</output>
+        </div>
+      </div>
+
+      <div class="form-field form-section">
+        <label for="notes">What would you tell the next person?</label>
+        <textarea id="notes" name="notes" rows="6" minlength="10" maxlength="1000" placeholder="A shortcut, a surprise, or a mistake to avoid." required></textarea>
+        <p class="field-hint">Keep it between 10 and 1,000 characters.</p>
+      </div>
+
+      <button class="btn submit-review" type="submit">Preview tip</button>
+    </form>
+
+    <section class="review-preview" id="tip-preview" aria-labelledby="preview-heading" aria-live="polite" hidden>
+      <p class="eyebrow">Your submission preview</p>
+      <h2 id="preview-heading">Owner tip</h2>
+      <p class="preview-byline" id="pv-byline"></p>
+      <p id="pv-vehicle"></p>
+      <p id="pv-task"></p>
+      <p id="pv-tools"></p>
+      <p id="pv-rating"></p>
+      <p id="pv-notes"></p>
+      <p class="field-hint">This is a preview only. Nothing is sent or saved anywhere.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:#fff">WrenchWise</strong>: know your engine, one check at a time.</p>
+      <p>Guides are summaries from the linked <i>sources</i>. Always follow your vehicle's owner's manual for intervals, fluids, and torque specs.</p>
+      <p><a href="index.html">Search</a> · <a href="guides.html">Maintenance</a> · <a href="share.html">Share a tip</a> · <a href="references.html">Links &amp; references</a></p>
+    </div>
+    <div class="ph footer-art" data-src="images/footer-art.png"><span class="ph-label">footer-art.png</span></div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="guidesdata.js"></script>
+<script src="common.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

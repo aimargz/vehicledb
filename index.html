@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WrenchWise: Engine Parts &amp; Maintenance Search</title>
+  <meta name="description" content="Search engines, parts and basic maintenance by make, model, and year.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Wrench<b>Wise</b></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Search</a>
+      <a href="guides.html#tasks">Maintenance</a>
+      <a href="guides.html#parts">Engine parts</a>
+      <a href="guides.html#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + SEARCH -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Engines · Parts · Maintenance</p>
+      <h1>Find your engine. <span>Know what it needs.</span></h1>
+      <p class="lead">Search by make, model, year, or engine. Then jump to simple, step-by-step maintenance, whether you are a weekend wrencher or a first-time oil checker.</p>
+
+      <form class="searchbar" id="search-form" role="search">
+        <label class="sr-only" for="q">Search vehicles and guides</label>
+        <input id="q" type="search" placeholder="Try “camry 2015”, “v8 truck”, or “oil”" autocomplete="off">
+        <button class="btn" type="submit">Search</button>
+      </form>
+
+      <div class="hero-row">
+        <span class="label">Try:</span>
+        <button class="chip" type="button" data-example="honda civic">honda civic</button>
+        <button class="chip" type="button" data-example="v8 truck year:2010+">v8 truck year:2010+</button>
+        <button class="chip" type="button" data-example="make:toyota hybrid">make:toyota hybrid</button>
+        <button class="chip" type="button" data-example="oil change">oil change</button>
+        <button class="btn ghost adv-toggle" id="adv-toggle" type="button" aria-expanded="false" aria-controls="adv">Advanced search ▾</button>
+      </div>
+
+      <p class="callout note" id="data-error" role="alert" hidden>Vehicle data is missing. Restore the <code>VEHICLES</code> array in <code>data.js</code> to enable vehicle search.</p>
+
+      <!-- ADVANCED PANEL (collapsed by default to keep things clean) -->
+      <div class="adv" id="adv" hidden>
+        <div class="adv-grid">
+          <div class="field"><label for="f-make">Make</label><select id="f-make"></select></div>
+          <div class="field"><label for="f-model">Model</label><select id="f-model"></select></div>
+          <div class="field"><label for="f-yFrom">Year from</label><input id="f-yFrom" type="number" inputmode="numeric" placeholder="2000"></div>
+          <div class="field"><label for="f-yTo">Year to</label><input id="f-yTo" type="number" inputmode="numeric" placeholder="2026"></div>
+          <div class="field"><label for="f-cfg">Engine layout</label><select id="f-cfg"></select></div>
+          <div class="field"><label for="f-fuel">Fuel type</label><select id="f-fuel"></select></div>
+          <div class="field"><label for="f-asp">Air intake</label><select id="f-asp"></select></div>
+          <div class="field"><label for="f-drive">Drivetrain</label><select id="f-drive"></select></div>
+          <div class="field"><label for="f-trans">Transmission</label><select id="f-trans"></select></div>
+          <div class="field"><label for="f-hpMin">Min horsepower</label><input id="f-hpMin" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="field"><label for="f-hpMax">Max horsepower</label><input id="f-hpMax" type="number" inputmode="numeric" min="0" placeholder="600"></div>
+        </div>
+        <div class="adv-actions">
+          <span class="muted" style="font-size:.88rem">Filters combine with whatever is typed in the search bar.</span>
+          <button class="btn light" id="clear-all" type="button">Reset everything</button>
+        </div>
+        <details class="syntax">
+          <summary>Power-user search tips</summary>
+          <dl>
+            <dt><code>"grand caravan"</code></dt><dd>exact phrase</dd>
+            <dt><code>-hybrid</code></dt><dd>leave out a word</dd>
+            <dt><code>make:ford model:f-150</code></dt><dd>search one field</dd>
+            <dt><code>year:2010-2015</code></dt><dd>also <code>year:2018+</code>, <code>year:&lt;2005</code></dd>
+            <dt><code>hp:&gt;300</code></dt><dd>also <code>hp:200-300</code></dd>
+            <dt><code>engine:v8</code></dt><dd>or <code>fuel:diesel</code>, <code>drive:awd</code>, <code>trans:manual</code>, <code>trim:limited</code>, <code>body:truck</code></dd>
+            <dt><code>make:honda year:2015+ -hybrid</code></dt><dd>mix and match</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS (only shown when searching) -->
+  <section class="block" id="results" hidden aria-live="polite">
+    <div class="wrap">
+      <div class="results-bar">
+        <h2 id="count">0 vehicles</h2>
+        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap">
+          <label class="sort">Sort
+            <select id="sort">
+              <option value="year-desc">Newest first</option>
+              <option value="year-asc">Oldest first</option>
+              <option value="hp-desc">Most horsepower</option>
+              <option value="hp-asc">Least horsepower</option>
+              <option value="name">Make &amp; model A–Z</option>
+            </select>
+          </label>
+          <button class="btn light" id="clear-all-2" type="button">Clear search</button>
+        </div>
+      </div>
+      <div class="active-filters" id="active"></div>
+      <div id="guide-hits"></div>
+      <div class="vgrid" id="vgrid"></div>
+      <div class="more" id="more" hidden><button class="btn light" type="button">Show more</button></div>
+    </div>
+  </section>
+
+  <!-- BROWSE (shown when nothing is searched) -->
+  <div id="browse">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">New to this?</p><h2>Start with the basics</h2><p>Three quick checks that keep most cars happy.</p></div>
+          <a href="guides.html#tasks">See all maintenance guides →</a>
+        </div>
+        <div class="tiles">
+          <a class="tile" href="guides.html#check-oil"><div class="ph" data-src="images/guides/check-oil.jpg"><span class="ph-label">check-oil.jpg</span></div><div class="tbody"><h3>Check your oil</h3><p>Two minutes, one rag, and a dipstick.</p></div></a>
+          <a class="tile" href="guides.html#tire-care"><div class="ph" data-src="images/guides/tire-care.jpg"><span class="ph-label">tire-care.jpg</span></div><div class="tbody"><h3>Tire pressure &amp; tread</h3><p>Monthly check. Includes the penny test.</p></div></a>
+          <a class="tile" href="guides.html#air-filter"><div class="ph" data-src="images/guides/air-filter.jpg"><span class="ph-label">air-filter.jpg</span></div><div class="tbody"><h3>Swap an air filter</h3><p>Often no tools needed at all.</p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Sample database</p><h2>Browse by make</h2><p>Pick a model to see every year and engine we have on file.</p></div>
+        </div>
+        <div class="makes" id="makes"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:#fff">WrenchWise</strong>: class draft project.</p>
+      <p>Guides are summaries from the linked sources. Always follow your vehicle's owner's manual for intervals, fluids, and torque specs.</p>
+    </div>
+    <div>
+      <p><a href="guides.html#tasks">Maintenance</a> · <a href="guides.html#parts">Engine parts</a> · <a href="guides.html#resources">Resources</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="guidedata.js"></script>
+<script src="engine.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

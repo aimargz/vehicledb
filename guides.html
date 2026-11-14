@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance &amp; Engine Parts | WrenchWise</title>
+  <meta name="description" content="Simple maintenance guides and a plain-English engine parts glossary.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Wrench<b>Wise</b></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Search</a>
+      <a href="guides.html" aria-current="page">Maintenance</a>
+      <a href="guides.html#parts">Engine parts</a>
+      <a href="guides.html#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Learn &amp; maintain</p>
+      <h1>Maintenance &amp; engine parts</h1>
+      <p>Short, practical guides for jobs most owners can handle, plus a plain-English glossary of what is under the hood. Your owner's manual always has the final say on intervals.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-tasks" aria-selected="true" data-tab="tasks">Maintenance</button>
+        <button role="tab" id="tab-parts" aria-selected="false" data-tab="parts">Engine parts</button>
+        <button role="tab" id="tab-resources" aria-selected="false" data-tab="resources">Resources</button>
+      </div>
+      <input class="local-search" id="local-q" type="search" placeholder="Filter this page…" aria-label="Filter this page">
+    </div>
+
+    <!-- Maintenance -->
+    <section id="tasks" role="tabpanel" aria-labelledby="tab-tasks">
+      <div class="pills-filter" id="lvl-filter" style="margin-bottom:1rem" aria-label="Difficulty">
+        <button type="button" data-lvl="0" aria-pressed="true">All levels</button>
+        <button type="button" data-lvl="1" aria-pressed="false">Beginner</button>
+        <button type="button" data-lvl="2" aria-pressed="false">Intermediate</button>
+      </div>
+      <div class="gcard-grid" id="task-grid"></div>
+    </section>
+
+    <!-- Parts -->
+    <section id="parts" role="tabpanel" aria-labelledby="tab-parts" hidden>
+      <div class="pills-filter" id="sys-filter" style="margin-bottom:1rem" aria-label="Engine system"></div>
+      <div class="parts-grid" id="parts-grid"></div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
+      <div id="resource-list"></div>
+    </section>
+
+    <p class="muted" id="none" hidden style="text-align:center; padding:2rem 0">Nothing matches that filter.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:#fff">WrenchWise</strong>: class draft project.</p>
+      <p>Guides are summaries from the linked sources. Always follow your vehicle's owner's manual for intervals, fluids, and torque specs.</p>
+    </div>
+    <div><p><a href="index.html">← Back to search</a></p></div>
+  </div>
+</footer>
+
+<script src="guidedata.js"></script>
+<script src="common.js"></script>
+<script src="guides.js"></script>
+</body>
+</html>
