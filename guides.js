@@ -5,16 +5,15 @@
   const state = { tab: "tasks", lvl: 0, sys: "All", q: "" };
 
   const sourcesHtml = (list) =>
-    `<div class="sources"><strong>Sources (verify before submitting)</strong>${list.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>`;
+    `<div class="sources"><strong>Source links · not independently verified</strong>${list.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>`;
 
   function taskCard(t) {
     return `<article class="gcard" id="${t.id}">
-      ${phBox(`images/guides/${t.id}.jpg`)}
       <div class="gbody">
-        <h3>${esc(t.title)}</h3>
+        <h3>${esc(t.title)}</h3><span class="status-badge">UNVERIFIED GUIDE</span>
         <div class="badges"><span class="badge lvl${t.difficulty}">${LVL[t.difficulty]}</span><span class="badge">${esc(t.cat)}</span></div>
         <p>${esc(t.summary)}</p>
-        <p class="how-often"><b>How often:</b> ${esc(t.interval)}</p>
+        <p class="how-often"><b>Interval: UNVERIFIED.</b> Follow the schedule in your manufacturer’s manual.</p>
         <details><summary>Steps, tools &amp; sources</summary>
           <ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
           <div class="toolchips">${t.tools.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
@@ -29,10 +28,9 @@
   function partCard(p) {
     return `<article class="part" id="${p.id}">
       <span class="sys">${esc(p.system)}</span>
-      <h3>${esc(p.name)}</h3>
+      <h3>${esc(p.name)}</h3><span class="status-badge">UNVERIFIED REFERENCE</span>
       <p>${esc(p.does)}</p>
       <p class="watch"><b>Good to know:</b> ${esc(p.watch)}</p>
-      ${p.verify ? `<p class="watch"><i>Draft note: double-check this entry against a source.</i></p>` : ""}
       <details class="sources"><summary style="cursor:pointer;font-weight:700;color:var(--accent-dark)">Sources</summary>${sourcesHtml(p.sources)}</details>
     </article>`;
   }
@@ -40,8 +38,13 @@
   const matches = (hay) => !state.q || hay.join(" ").toLowerCase().includes(state.q.toLowerCase());
 
   function render() {
+    document.querySelectorAll('nav a[href^="guides.html"]').forEach(link => {
+      const tab = link.getAttribute('href').split('#')[1] || 'tasks';
+      if (tab === state.tab) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
     // tabs
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
+    document.querySelectorAll(".tabs button").forEach((b) => { const active = b.dataset.tab === state.tab; b.setAttribute("aria-selected", active); b.tabIndex = active ? 0 : -1; });
     ["tasks", "parts", "resources"].forEach((id) => ($("#" + id).hidden = id !== state.tab));
     $("#local-q").style.display = state.tab === "resources" ? "none" : "";
 
@@ -53,7 +56,6 @@
 
     const empty = (state.tab === "tasks" && !tasks.length) || (state.tab === "parts" && !parts.length);
     $("#none").hidden = !empty;
-    hydrateImages($("#task-grid"));
   }
 
   // Level filter
@@ -79,6 +81,17 @@
     `<div class="resource-group"><h3>${esc(g.group)}</h3><ul>${g.items.map((i) => `<li><a href="${i.url}" target="_blank" rel="noopener">${esc(i.label)} ↗</a></li>`).join("")}</ul></div>`
   ).join("");
 
+  // Keyboard navigation for the existing tablist.
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  document.querySelector('.tabs').addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length-1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].focus(); tabs[next].click();
+  });
+
   // Tabs + search
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     state.tab = b.dataset.tab;
@@ -89,8 +102,9 @@
 
   // Deep links: #tasks / #parts / #resources, or a specific card id like #oil-change
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
-    if (!h) return;
+    let h;
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (!h) { state.tab = "tasks"; render(); return; }
     if (["tasks", "parts", "resources"].includes(h)) { state.tab = h; render(); window.scrollTo({ top: 0 }); return; }
     const isTask = TASKS.some((t) => t.id === h), isPart = PARTS.some((p) => p.id === h);
     if (!isTask && !isPart) return;

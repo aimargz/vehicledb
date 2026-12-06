@@ -1,0 +1,11 @@
+{
+  "name": "cit480-vehicledb",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "serve": "python3 -m http.server 8080",
+    "serve:live": "python3 scripts/serve-live.py",
+    "check:live": "node scripts/check-live.cjs"
+  }
+}

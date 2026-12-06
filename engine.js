@@ -8,32 +8,22 @@
 //   make:ford             -> field search
 //   year:2010-2015  year:>=2018  year:2012  year:2015+
 //   hp:>300  hp:200-300
-//   engine:v8  fuel:hybrid  drive:awd  trans:manual  trim:limited  body:truck  asp:turbo
+//   engine:v8  drive:awd  trans:manual  trim:limited
 // Combine freely:  make:honda year:2015+ -hybrid hp:>180
 // ---------------------------------------------------------------
 (function (root) {
   const norm = (s) => String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9.]/g, "");
-  const FIELDS = ["make", "model", "year", "hp", "engine", "fuel", "drive", "trans", "trim", "body", "asp", "cfg"];
+  const FIELDS = ["make", "model", "year", "hp", "engine", "drive", "trans", "trim"];
   const SYN = { auto: "automatic", stick: "manual", pickup: "truck", van: "minivan", ev: "electric", phev: "plugin", diesel: "diesel", awd: "awd", "4x4": "4wd" };
-
-  function transCat(t) {
-    t = t.toLowerCase();
-    if (t.includes("manual")) return "Manual";
-    if (t.includes("cvt")) return "CVT";
-    return "Automatic";
-  }
 
   // Pre-compute normalized strings once per vehicle for fast searching.
   function buildIndex(list) {
     list.forEach((v) => {
       v._n = {
         make: norm(v.make), model: norm(v.model), year: String(v.year), engine: norm(v.engine),
-        fuel: norm(v.fuel), asp: norm(v.asp), cfg: norm(v.cfg), body: norm(v.body),
         trims: v.trims.map(norm), trans: v.trans.map(norm), drive: v.drive.map(norm)
       };
-      v._all = [v._n.make, v._n.model, v._n.make + v._n.model, v._n.year, v._n.engine, v._n.fuel,
-        v._n.asp, v._n.cfg, v._n.body, ...v._n.trims, ...v._n.trans, ...v._n.drive];
-      v._cats = v.trans.map(transCat);
+      v._all = [v._n.make, v._n.model, v._n.make + v._n.model, v._n.year, v._n.engine, ...v._n.trims, ...v._n.trans, ...v._n.drive];
     });
     return list;
   }
@@ -74,7 +64,7 @@
   function termMatch(v, t) {
     const val = norm(t.val);
     switch (t.field) {
-      case "make": case "model": case "engine": case "fuel": case "asp": case "cfg": case "body":
+      case "make": case "model": case "engine":
         return v._n[t.field].includes(norm(SYN[t.val.toLowerCase()] || t.val));
       case "drive": return v._n.drive.some((d) => d.includes(val));
       case "trans": return v._n.trans.some((d) => d.includes(norm(SYN[t.val.toLowerCase()] || t.val)));
@@ -90,11 +80,8 @@
     if (f.model && v.model !== f.model) return false;
     if (f.yFrom && v.year < +f.yFrom) return false;
     if (f.yTo && v.year > +f.yTo) return false;
-    if (f.cfg && v.cfg !== f.cfg) return false;
-    if (f.fuel && v.fuel !== f.fuel) return false;
-    if (f.asp && v.asp !== f.asp) return false;
     if (f.drive && !v.drive.includes(f.drive)) return false;
-    if (f.trans && !v._cats.includes(f.trans)) return false;
+    if (f.trans && !v.trans.includes(f.trans)) return false;
     if (f.hpMin && v.hp < +f.hpMin) return false;
     if (f.hpMax && v.hp > +f.hpMax) return false;
     return true;
@@ -138,7 +125,7 @@
       .map((r) => r.it);
   }
 
-  const api = { norm, parseQuery, search, searchGuides, buildIndex, transCat, SORTS };
+  const api = { norm, parseQuery, search, searchGuides, buildIndex, SORTS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WWEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

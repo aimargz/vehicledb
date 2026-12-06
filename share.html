@@ -4,41 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14171c">
-  <title>Share a Tip | WrenchWise</title>
-  <meta name="description" content="Tell other owners how a maintenance job went.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Share a Tip | VehicleDB</title>
+  <meta name="description" content="Preview an owner tip locally. Nothing is published or saved.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vehicledb.css">
 </head>
 <body>
-
-<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Wrench<b>Wise</b></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>VEHICLE<b>DB</b></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html">Search</a>
       <a href="guides.html">Maintenance</a>
       <a href="guides.html#parts">Engine parts</a>
-      <a href="share.html" aria-current="page">Share a tip</a>
-      <a href="references.html">Links &amp; references</a>
+      <a href="share.html" aria-current="page">Tip preview</a>
+      <a href="guides.html#resources">Links &amp; references</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Owner page <span aria-hidden="true">/</span> Your tip</p>
       <h1>Share your take</h1>
-      <p>Did a job go smoothly, or were there surprises? Tell other owners about a <i>WrenchWise</i> maintenance guide you tried.</p>
+      <p>Preview a note about your experience. This form does not submit or publish it to other owners.</p>
     </div>
   </section>
 
   <div class="wrap form-page">
+    <p class="callout note">Local preview only. Nothing you enter is published or saved.</p>
     <form class="listener-form" id="tip-form" autocomplete="on">
       <fieldset class="form-section">
         <legend>Your name</legend>
@@ -91,8 +89,8 @@
     </form>
 
     <section class="review-preview" id="tip-preview" aria-labelledby="preview-heading" aria-live="polite" hidden>
-      <p class="eyebrow">Your submission preview</p>
-      <h2 id="preview-heading">Owner tip</h2>
+      <p class="eyebrow">Your local preview</p>
+      <h2 id="preview-heading" tabindex="-1">Owner tip</h2>
       <p class="preview-byline" id="pv-byline"></p>
       <p id="pv-vehicle"></p>
       <p id="pv-task"></p>
@@ -107,16 +105,16 @@
 <footer class="site-footer">
   <div class="wrap cols">
     <div>
-      <p><strong style="color:#fff">WrenchWise</strong>: know your engine, one check at a time.</p>
-      <p>Guides are summaries from the linked <i>sources</i>. Always follow your vehicle's owner's manual for intervals, fluids, and torque specs.</p>
-      <p><a href="index.html">Search</a> · <a href="guides.html">Maintenance</a> · <a href="share.html">Share a tip</a> · <a href="references.html">Links &amp; references</a></p>
+      <p><strong style="color:#fff">VehicleDB</strong>: know your engine, one check at a time.</p>
+      <p>Guide content is UNVERIFIED and is not a vehicle-specific service schedule. Consult manufacturer documentation.</p>
+      <p><a href="index.html">Search</a> · <a href="guides.html">Maintenance</a> · <a href="share.html">Tip preview</a> · <a href="guides.html#resources">Links &amp; references</a></p>
     </div>
-    <div class="ph footer-art" data-src="images/footer-art.png"><span class="ph-label">footer-art.png</span></div>
+
   </div>
 </footer>
 
 <script src="data.js"></script>
-<script src="guidesdata.js"></script>
+<script src="guidedata.js"></script>
 <script src="common.js"></script>
 <script src="share.js"></script>
 </body>
